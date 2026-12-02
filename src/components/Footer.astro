@@ -1,0 +1,60 @@
+---
+import { site } from '../data/site';
+const links = [
+  ['/', 'Home'], ['/about/', 'About Ministry'], ['/about/pastor/', 'About Pastor'],
+  ['/ministries/', 'Ministries Hub'], ['/prayer-request/', 'Prayer Request'],
+  ['/give/', 'Give / Offerings'], ['/contact/', 'Service Times & Contact'],
+];
+---
+<footer class="bg-white text-slate-600 text-xs border-t border-jr-border">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+      <div class="space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full p-0.5 bg-gradient-to-tr from-amber-400 via-rose-500 to-red-700 shadow-sm flex-shrink-0 bg-white">
+            <img loading="lazy" decoding="async" src="/poj-logo-160.png" width="48" height="48" alt="" class="w-full h-full object-cover rounded-full" />
+          </div>
+          <div>
+            <p class="font-serif font-black text-sm text-jr-crimson leading-none">PRESENCE OF JESUS</p>
+            <p lang="ta" class="text-[12px] text-amber-800 font-semibold mt-0.5">{site.nameTa}</p>
+          </div>
+        </div>
+        <address class="not-italic text-slate-600 leading-relaxed text-xs">
+          {site.name}, Carmel Mount,<br />
+          Peikulam, Tuticorin – 628 613,<br />
+          Tamil Nadu, India.
+        </address>
+      </div>
+
+      <nav aria-label="Footer">
+        <h2 class="font-serif font-bold text-xs uppercase text-jr-crimson tracking-wider mb-3">Pages</h2>
+        <ul class="space-y-1.5 text-xs">
+          {links.map(([href, label]) => <li><a href={href} class="hover:text-jr-crimson hover:underline transition">{label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="font-serif font-bold text-xs uppercase text-jr-crimson tracking-wider mb-3">Service Timings</h2>
+        <div class="space-y-1 text-xs text-slate-600">
+          {site.footerTimes.map((t) => <p><strong class="text-slate-800">{t.label}:</strong> {t.when}</p>)}
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-serif font-bold text-xs uppercase text-jr-crimson tracking-wider mb-3">Contact</h2>
+        {site.phones.map((p) => <p class="mb-1"><a href={`tel:${p.tel}`} class="text-jr-crimson font-bold text-sm hover:underline">{p.display}</a></p>)}
+        <p class="mb-3"><a href={`mailto:${site.email}`} class="hover:text-jr-crimson hover:underline break-all">{site.email}</a></p>
+        <div class="flex items-center gap-2 pt-1">
+          <a href={site.social.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition flex items-center justify-center border border-red-200"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+          <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition flex items-center justify-center border border-blue-200"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+          <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-pink-50 text-pink-600 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-500 hover:to-purple-600 hover:text-white transition flex items-center justify-center border border-pink-200"><i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i></a>
+          <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white transition flex items-center justify-center border border-emerald-200"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-6 border-t border-jr-border text-[11px] text-slate-500">
+      <p>© {new Date().getFullYear()} {site.name}</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout route="prayer-request">
+<section class="py-14 sm:py-20 bg-white border-b border-jr-border">
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+<div class="text-center space-y-2">
+<span class="text-xs font-bold uppercase tracking-widest text-amber-800 bg-amber-50 px-3.5 py-1 rounded-full border border-amber-200">
+              24/7 INTERCESSION DESK
+            </span>
+<h1 class="font-serif text-3xl sm:text-5xl font-black text-jr-crimson">
+              Send Your Prayer Request
+            </h1>
+<p class="text-xs sm:text-sm text-slate-600">
+              Pastor T. Inbakumar and our fellowship pray over every request with burden and faith.
+            </p>
+</div>
+<div class="h-56 rounded-2xl overflow-hidden shadow-sm relative">
+<img alt="Hands in Prayer" class="w-full h-full object-cover" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center p-4">
+<p class="text-white font-serif text-center font-bold text-base sm:text-lg">"The prayer of faith will save the sick, and the Lord will raise him up." — James 5:15</p>
+</div>
+</div>
+<div class="bg-jr-bgLight rounded-3xl p-6 sm:p-10 border border-jr-border shadow-jr-card">
+<form class="space-y-4" id="prayerForm">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold text-slate-700 uppercase mb-1" for="prayer-name">Your Full Name *</label>
+<input class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-jr-crimson" id="prayer-name" name="name" placeholder="Bro / Sis Name" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-700 uppercase mb-1" for="prayer-phone">Phone / WhatsApp Number *</label>
+<input class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-jr-crimson" id="prayer-phone" name="phone" placeholder="+91 98765 43210" required="" type="tel"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold text-slate-700 uppercase mb-1" for="prayer-city">Village / City *</label>
+<input class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-jr-crimson" id="prayer-city" name="city" placeholder="Peikulam / Tuticorin" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-700 uppercase mb-1" for="prayer-category">Prayer Category</label>
+<select class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-jr-crimson" id="prayer-category" name="category">
+<option value="healing">Bodily Sickness &amp; Healing</option>
+<option value="family">Family Peace</option>
+<option value="salvation">Salvation of Loved Ones</option>
+<option value="debt">Freedom from Debts</option>
+<option value="child">Child Blessing</option>
+<option value="other">Other Burdens</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-700 uppercase mb-1" for="prayer-message">Prayer Need in Detail *</label>
+<textarea class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-jr-crimson" id="prayer-message" name="message" placeholder="Describe your prayer need clearly..." required="" rows="4"></textarea>
+</div>
+<div class="pt-2 flex flex-col sm:flex-row gap-3">
+<button class="flex-1 py-3.5 px-6 rounded-xl font-bold bg-jr-crimson hover:bg-jr-crimsonHover text-white shadow text-sm" type="submit">
+<i class="fa-solid fa-paper-plane mr-1.5"></i> Submit Prayer Request
+                </button>
+<button class="py-3.5 px-6 rounded-xl font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow text-sm" data-whatsapp-send="" type="button">
+<i class="fa-brands fa-whatsapp mr-1.5"></i> WhatsApp Direct
+                </button>
+</div>
+</form>
+<div class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm" id="prayerSuccessBox">
+<strong>WhatsApp handoff.</strong> Your request is prepared in WhatsApp. Please press Send there to deliver it to the ministry. It is not submitted until you send it.
+            </div>
+</div>
+</div>
+</section>
+</Layout>

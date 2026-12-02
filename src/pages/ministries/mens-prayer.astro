@@ -1,0 +1,41 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout route="mens-prayer">
+<section class="py-14 bg-white">
+<div class="max-w-4xl mx-auto px-4 space-y-8">
+
+<div class="relative rounded-3xl overflow-hidden shadow-jr-card h-72 sm:h-96 group select-none">
+<div aria-label="Photo gallery" class="relative w-full h-full" data-carousel="" data-interval="4000" id="carousel-men" role="region">
+<div class="carousel-slide active-slide">
+<img alt="Men Praying" class="w-full h-full object-cover" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+<span class="text-xs font-bold text-white bg-indigo-700 px-3 py-1 rounded-full uppercase">Thursday 9 PM Prayer</span>
+</div>
+</div>
+<div class="carousel-slide">
+<img alt="Spiritual Warfare" class="w-full h-full object-cover" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+<span class="text-xs font-bold text-white bg-indigo-700 px-3 py-1 rounded-full uppercase">Brothers in Unity</span>
+</div>
+</div>
+</div>
+
+<button aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition" data-carousel-prev="carousel-men" type="button">
+<i class="fa-solid fa-chevron-left text-xs"></i>
+</button>
+<button aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition" data-carousel-next="carousel-men" type="button">
+<i class="fa-solid fa-chevron-right text-xs"></i>
+</button>
+</div>
+<h1 class="font-serif text-3xl sm:text-5xl font-black text-jr-crimson">Men's Prayer Fellowship</h1>
+<div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 italic font-serif text-indigo-900">
+            "Behold, how good and how pleasant it is for brethren to dwell together in unity!" — Psalm 133:1
+          </div>
+<div class="space-y-4 text-slate-700 leading-relaxed text-sm sm:text-base">
+<p>Men's prayer is conducted every Thursday night from <strong>9:00 PM to 10:00 PM</strong>.</p>
+<p>In these prayer meetings, special prayers are offered for the revival of the church, for all servants of God, and for the destruction of the powers of darkness working against nations.</p>
+</div>
+</div>
+</section>
+</Layout>

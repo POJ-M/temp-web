@@ -1,0 +1,18 @@
+---
+import type { Crumb } from '../data/routes';
+const { crumbs } = Astro.props as { crumbs: Crumb[] };
+---
+{crumbs.length > 0 && (
+  <nav aria-label="Breadcrumb" class="bg-white border-b border-jr-border py-2.5 px-4 text-xs text-slate-600">
+    <ol class="max-w-7xl mx-auto flex flex-wrap items-center gap-2">
+      {crumbs.map((c, i) => (
+        <li class="flex items-center gap-2">
+          {i > 0 && <i class="fa-solid fa-chevron-right text-[10px] text-slate-400" aria-hidden="true"></i>}
+          {c.path && i < crumbs.length - 1
+            ? <a href={c.path} class="hover:text-jr-crimson hover:underline">{c.name}</a>
+            : <span class="font-bold text-jr-crimson" aria-current="page">{c.name}</span>}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-padding-top: 6.5rem; }
+
+/* Custom scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #F1F5F9; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* Visible keyboard focus everywhere (the old site removed outlines without a replacement) */
+:focus-visible { outline: 3px solid #C98A19; outline-offset: 2px; border-radius: 4px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 0; }
+
+.crimson-gradient-text {
+  background: linear-gradient(135deg, #880E1B 0%, #B91C1C 60%, #9A6409 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.gold-gradient-text {
+  background: linear-gradient(135deg, #9A6409 0%, #D97706 50%, #B45309 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* Dropdown menus: open on hover (mouse) or when the button is toggled (keyboard / touch) */
+.dropdown-hover:hover .dropdown-menu,
+.dropdown-hover.open .dropdown-menu { display: block; }
+
+/* Carousels */
+.carousel-slide {
+  opacity: 0;
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  position: absolute; inset: 0; pointer-events: none;
+}
+.carousel-slide.active-slide { opacity: 1; position: relative; pointer-events: auto; }
+
+.pastor-spotlight-bg {
+  background: radial-gradient(circle at 70% 50%, rgba(217, 119, 6, 0.15) 0%, rgba(136, 14, 27, 0.08) 45%, #FFFFFF 80%);
+}
+.pastor-cutout-shadow { filter: drop-shadow(0 20px 25px rgba(136, 14, 27, 0.25)); }
+
+/* Respect visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
