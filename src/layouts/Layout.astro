@@ -1,0 +1,171 @@
+---
+import '@fontsource/cinzel/700.css';
+import '@fontsource/cinzel/900.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/noto-sans-tamil/400.css';
+import '@fontsource/noto-sans-tamil/600.css';
+import '@fontsource/noto-sans-tamil/700.css';
+import '@fortawesome/fontawesome-free/css/fontawesome.min.css';
+import '@fortawesome/fontawesome-free/css/solid.min.css';
+import '@fortawesome/fontawesome-free/css/regular.min.css';
+import '@fortawesome/fontawesome-free/css/brands.min.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { routes } from '../data/routes';
+import { site, isStaging } from '../data/site';
+
+const { route } = Astro.props as { route: string };
+const meta = routes[route];
+const origin = Astro.site!;
+const abs = (p: string) => new URL(p, origin).href;
+const canonical = abs(meta.path);
+const noindex = isStaging(origin) || route === 'not-found';
+
+const church = {
+  '@context': 'https://schema.org',
+  '@type': 'Church',
+  name: site.name,
+  alternateName: site.nameTa,
+  url: abs('/'),
+  logo: abs('/poj-logo-160.png'),
+  image: abs('/og-image.jpg'),
+  telephone: site.phones[0].tel,
+  email: site.email,
+  founder: { '@type': 'Person', name: 'T. Inbakumar' },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.locality,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  sameAs: Object.values(site.social),
+};
+const breadcrumbLd = meta.crumbs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: meta.crumbs.map((c, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: c.name,
+        item: abs(c.path ?? meta.path),
+      })),
+    }
+  : null;
+const jsonLd = [route === 'home' || route === 'contact' ? church : null, breadcrumbLd].filter(Boolean);
+---
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#880E1B" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={abs('/og-image.jpg')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={meta.title} />
+    <meta name="twitter:description" content={meta.description} />
+    <meta name="twitter:image" content={abs('/og-image.jpg')} />
+
+    {jsonLd.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+
+    {route === 'home' && (
+      <script is:inline>
+        // Old shared links looked like /#/ministries/church: send them to the real page.
+        (function () {
+          var h = location.hash;
+          if (h.indexOf('#/') !== 0) return;
+          var k = h.slice(2).replace(/\/$/, '');
+          var map = { home: '/', 'about-ministry': '/about/', 'about-pastor': '/about/pastor/', ministries: '/ministries/', 'prayer-request': '/prayer-request/', donate: '/give/', contact: '/contact/' };
+          var t = map[k];
+          if (!t && k.indexOf('ministries/') === 0) t = '/' + k + '/';
+          if (t && t !== '/') location.replace(t);
+          else if (k === 'home') history.replaceState(null, '', '/');
+        })();
+      </script>
+    )}
+  </head>
+  <body class="bg-jr-bgLight text-jr-textDark font-sans antialiased selection:bg-jr-crimsonLight selection:text-jr-crimson flex flex-col min-h-screen">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:text-jr-crimson focus:font-bold focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg">Skip to content</a>
+
+    <div class="bg-jr-crimson text-white text-xs py-2 px-4 border-b border-jr-crimsonHover shadow-sm">
+      <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+        <div class="flex items-center space-x-3 sm:space-x-4">
+          <a href={`tel:${site.phones[0].tel}`} class="flex items-center gap-1.5 font-bold text-amber-300 hover:text-white transition">
+            <i class="fa-solid fa-phone-volume text-sm text-amber-300" aria-hidden="true"></i>
+            <span class="tracking-wide">PRAYER Help: {site.phones[0].display}</span>
+          </a>
+          <span class="hidden md:inline text-white/40" aria-hidden="true">|</span>
+          <span class="hidden md:inline-flex items-center gap-1.5 text-white/90">
+            <i class="fa-solid fa-location-dot text-amber-300 text-xs" aria-hidden="true"></i>
+            <span>Peikulam, Thoothukudi</span>
+          </span>
+        </div>
+        <div class="flex items-center space-x-3 sm:space-x-4 text-xs">
+          <span class="inline-flex items-center gap-1.5 text-amber-200 bg-black/20 px-3 py-0.5 rounded-full border border-white/20">
+            <i class="fa-solid fa-satellite-dish text-amber-300" aria-hidden="true"></i>
+            <span>Weekly Sermon: Sunday 6:00 PM</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <Header />
+    <Breadcrumbs crumbs={meta.crumbs} />
+
+    <main id="main" class="flex-grow">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <div id="toastNotification" role="status" aria-live="polite" class="fixed bottom-24 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+      <div class="bg-jr-crimson text-white px-5 py-3 rounded-2xl shadow-jr-floating border border-amber-300 flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-amber-300" aria-hidden="true"></i>
+        <span id="toastMessage" class="text-xs font-semibold">Done</span>
+      </div>
+    </div>
+
+    <aside class="fixed bottom-6 right-6 z-50 flex items-center group select-none">
+      <span class="hidden sm:inline-block mr-3 px-3.5 py-1.5 rounded-xl bg-slate-900/90 text-white text-xs font-semibold shadow-lg backdrop-blur-sm border border-slate-700/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+        Chat &amp; Pray on WhatsApp
+      </span>
+      <a
+        href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Praise the Lord Pastor Inbakumar, I would like to submit a prayer request to Presence of Jesus Ministry.')}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="relative w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl flex items-center justify-center transition-transform duration-300 hover:scale-110 active:scale-95 border-2 border-white"
+        aria-label="Contact Presence of Jesus Ministry on WhatsApp"
+      >
+        <i class="fa-brands fa-whatsapp text-3xl relative z-10" aria-hidden="true"></i>
+      </a>
+    </aside>
+
+    <script>
+      import '../scripts/site.js';
+    </script>
+  </body>
+</html>
