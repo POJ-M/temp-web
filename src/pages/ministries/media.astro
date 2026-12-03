@@ -1,0 +1,41 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout route="media">
+<section class="py-14 bg-white">
+<div class="max-w-4xl mx-auto px-4 space-y-8">
+
+<div class="relative rounded-3xl overflow-hidden shadow-jr-card h-72 sm:h-96 group select-none">
+<div aria-label="Photo gallery" class="relative w-full h-full" data-carousel="" data-interval="4000" id="carousel-media" role="region">
+<div class="carousel-slide active-slide">
+<img alt="Media Cameras" class="w-full h-full object-cover" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+<span class="text-xs font-bold text-white bg-red-700 px-3 py-1 rounded-full uppercase">Broadcast &amp; Media Center</span>
+</div>
+</div>
+<div class="carousel-slide">
+<img alt="Sunday Broadcast" class="w-full h-full object-cover" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+<span class="text-xs font-bold text-white bg-red-700 px-3 py-1 rounded-full uppercase">Reaching Global Hearts</span>
+</div>
+</div>
+</div>
+
+<button aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition" data-carousel-prev="carousel-media" type="button">
+<i class="fa-solid fa-chevron-left text-xs"></i>
+</button>
+<button aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition" data-carousel-next="carousel-media" type="button">
+<i class="fa-solid fa-chevron-right text-xs"></i>
+</button>
+</div>
+<h1 class="font-serif text-3xl sm:text-5xl font-black text-jr-crimson">Media &amp; Television Ministry</h1>
+<div class="p-4 rounded-xl bg-red-50 border border-red-200 italic font-serif text-red-900">
+            "I will make you see My glory."
+          </div>
+<div class="space-y-4 text-slate-700 leading-relaxed text-sm sm:text-base">
+<p>One day during his prayer time, as our beloved pastor was praying, the Lord spoke to him, saying: <em>"I will make you see My glory."</em></p>
+<p>From <strong>October 1, 2019</strong>, the Lord opened a new door of ministry. God's Word is broadcast on the "Presence of Jesus" YouTube and Facebook channels, as well as on several Christian television channels. Worship service is broadcast every Sunday evening at <strong>6:00 PM</strong>, and many are blessed.</p>
+</div>
+</div>
+</section>
+</Layout>

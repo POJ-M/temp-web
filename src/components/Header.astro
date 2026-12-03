@@ -1,0 +1,109 @@
+---
+import { ministries } from '../data/routes';
+const path = Astro.url.pathname;
+const cur = (p: string) => (path === p ? 'page' : undefined);
+const inAbout = path.startsWith('/about/');
+const inMin = path.startsWith('/ministries/');
+const navLink = 'py-2 hover:text-jr-crimson transition';
+const active = 'text-jr-crimson';
+---
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-jr-border shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <a href="/" class="flex items-center gap-3.5 group" aria-label="Presence of Jesus Ministry – Home">
+        <div class="w-14 h-14 group-hover:scale-105 transition-transform duration-300 flex-shrink-0 overflow-hidden">
+          <img src="/poj-logo-160.png" width="56" height="56" alt="Presence of Jesus Ministry logo" class="w-full h-full object-cover" />
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif font-black text-base sm:text-lg text-jr-crimson tracking-tight leading-none group-hover:text-jr-crimsonHover transition">PRESENCE OF JESUS</span>
+          <!-- no letter-spacing / uppercase on Tamil: it breaks conjunct shapes -->
+          <span lang="ta" class="text-[12px] sm:text-sm text-amber-800 font-bold mt-1">இயேசுவின் பிரசன்னம் ஊழியங்கள்</span>
+        </div>
+      </a>
+
+      <nav aria-label="Main" class="hidden lg:flex items-center space-x-7 text-sm font-semibold text-slate-700">
+        <a href="/" class:list={[navLink, path === '/' && active]} aria-current={cur('/')}>Home</a>
+
+        <div class="relative dropdown-hover" data-dropdown>
+          <button type="button" data-dropdown-trigger aria-haspopup="true" aria-expanded="false" class:list={['flex items-center gap-1.5 py-2 hover:text-jr-crimson transition', inAbout && active]}>
+            <span>About</span>
+            <i class="fa-solid fa-chevron-down text-[10px] text-slate-500" aria-hidden="true"></i>
+          </button>
+          <div class="dropdown-menu absolute left-0 top-full hidden w-64 bg-white rounded-2xl border border-jr-border shadow-jr-dropdown py-2 z-50">
+            <a href="/about/" aria-current={cur('/about/')} class="flex items-start gap-3 px-4 py-3 hover:bg-jr-crimsonLight/60 transition">
+              <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-scroll text-sm" aria-hidden="true"></i></div>
+              <p class="font-bold text-xs text-slate-900 self-center">About Ministry</p>
+            </a>
+            <div class="border-t border-slate-100 mx-3 my-1"></div>
+            <a href="/about/pastor/" aria-current={cur('/about/pastor/')} class="flex items-start gap-3 px-4 py-3 hover:bg-jr-crimsonLight/60 transition">
+              <div class="w-8 h-8 rounded-lg bg-rose-100 text-jr-crimson flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fa-solid fa-user-tie text-sm" aria-hidden="true"></i></div>
+              <p class="font-bold text-xs text-slate-900 self-center">About Pastor</p>
+            </a>
+          </div>
+        </div>
+
+        <div class="relative dropdown-hover" data-dropdown>
+          <button type="button" data-dropdown-trigger aria-haspopup="true" aria-expanded="false" class:list={['flex items-center gap-1.5 py-2 hover:text-jr-crimson transition', inMin && active]}>
+            <span>Ministries</span>
+            <i class="fa-solid fa-chevron-down text-[10px] text-slate-500" aria-hidden="true"></i>
+          </button>
+          <div class="dropdown-menu absolute -left-16 top-full hidden w-80 bg-white rounded-2xl border border-jr-border shadow-jr-dropdown py-2 z-50">
+            <div class="px-4 py-2 border-b border-slate-100 bg-jr-bgLight flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase text-slate-600">Ministry Wings</span>
+              <a href="/ministries/" class="text-[11px] font-bold text-jr-crimson hover:underline">All Overview →</a>
+            </div>
+            <div class="max-h-96 overflow-y-auto py-1 divide-y divide-slate-50 text-xs">
+              {ministries.map((m) => (
+                <a href={`/ministries/${m.slug}/`} aria-current={cur(`/ministries/${m.slug}/`)} class="px-4 py-2.5 hover:bg-jr-crimsonLight/50 flex items-center gap-2.5 text-slate-700 hover:text-jr-crimson">
+                  <i class:list={[m.brands ? 'fa-brands' : 'fa-solid', m.icon, m.color, 'w-4']} aria-hidden="true"></i> <span>{m.label}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <a href="/prayer-request/" class:list={[navLink, path === '/prayer-request/' && active]} aria-current={cur('/prayer-request/')}>Prayer Request</a>
+        <a href="/contact/" class:list={[navLink, path === '/contact/' && active]} aria-current={cur('/contact/')}>Service Times &amp; Contact</a>
+
+        <a href="/give/" aria-current={cur('/give/')} class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-jr-crimson to-amber-600 hover:from-jr-crimsonHover hover:to-amber-700 text-white shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5">
+          <i class="fa-solid fa-heart text-white text-xs" aria-hidden="true"></i>
+          <span>Offerings</span>
+        </a>
+      </nav>
+
+      <button id="mobileMenuBtn" type="button" data-menu-toggle aria-controls="mobileMenu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl border border-jr-border text-slate-700 hover:bg-slate-100 transition" aria-label="Toggle navigation menu">
+        <i class="fa-solid fa-bars text-xl" id="menuIcon" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-jr-border px-6 py-5 space-y-4 shadow-xl max-h-[85vh] overflow-y-auto">
+    <a href="/" aria-current={cur('/')} class="block text-sm font-bold text-slate-800 py-1">Home</a>
+
+    <div class="space-y-1 pl-3 border-l-2 border-amber-500">
+      <p class="text-xs font-bold uppercase text-slate-500 tracking-wider">About</p>
+      <a href="/about/" aria-current={cur('/about/')} class="block text-sm text-slate-700 py-1.5">About Ministry</a>
+      <a href="/about/pastor/" aria-current={cur('/about/pastor/')} class="block text-sm text-slate-700 py-1.5">About Pastor</a>
+    </div>
+
+    <div class="space-y-1 pl-3 border-l-2 border-red-500">
+      <div class="flex items-center justify-between">
+        <p class="text-xs font-bold uppercase text-slate-500 tracking-wider">Ministries</p>
+        <a href="/ministries/" class="text-xs text-jr-crimson font-bold">All Overview</a>
+      </div>
+      <div class="grid grid-cols-1 gap-0.5 pt-1 text-sm text-slate-700">
+        {ministries.map((m) => <a href={`/ministries/${m.slug}/`} aria-current={cur(`/ministries/${m.slug}/`)} class="py-1.5">{m.label}</a>)}
+      </div>
+    </div>
+
+    <a href="/prayer-request/" aria-current={cur('/prayer-request/')} class="block text-sm font-bold text-slate-800 py-1">Prayer Request</a>
+    <a href="/contact/" aria-current={cur('/contact/')} class="block text-sm font-bold text-slate-800 py-1">Service Times &amp; Contact</a>
+
+    <div class="pt-2">
+      <a href="/give/" class="w-full py-3 rounded-xl text-center font-bold bg-jr-crimson text-white flex items-center justify-center gap-2 shadow-sm">
+        <i class="fa-solid fa-heart text-xs" aria-hidden="true"></i>
+        <span>Offerings</span>
+      </a>
+    </div>
+  </div>
+</header>

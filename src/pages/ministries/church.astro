@@ -1,0 +1,105 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout route="church">
+<section class="py-14 bg-white">
+<div class="max-w-4xl mx-auto px-4 space-y-8">
+
+<div class="relative rounded-3xl overflow-hidden shadow-jr-card h-72 sm:h-96 group select-none">
+<div aria-label="Photo gallery" class="relative w-full h-full" data-carousel="" data-interval="4000" id="carousel-church" role="region">
+<div class="carousel-slide active-slide">
+<img alt="Church Ministry Altar" class="w-full h-full object-cover" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+<span class="text-xs font-bold text-amber-300 bg-jr-crimson/90 px-3 py-1 rounded-full uppercase">Peikulam Sanctuary Worship</span>
+</div>
+</div>
+<div class="carousel-slide">
+<img alt="Congregation in Prayer" class="w-full h-full object-cover" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+<span class="text-xs font-bold text-amber-300 bg-jr-crimson/90 px-3 py-1 rounded-full uppercase">Fasting &amp; Intercession Gatherings</span>
+</div>
+</div>
+<div class="carousel-slide">
+<img alt="Bible Study Word" class="w-full h-full object-cover" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+<span class="text-xs font-bold text-amber-300 bg-jr-crimson/90 px-3 py-1 rounded-full uppercase">Dawn Bible Study Word</span>
+</div>
+</div>
+</div>
+
+<button aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition" data-carousel-prev="carousel-church" type="button">
+<i class="fa-solid fa-chevron-left text-xs"></i>
+</button>
+<button aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition" data-carousel-next="carousel-church" type="button">
+<i class="fa-solid fa-chevron-right text-xs"></i>
+</button>
+</div>
+<h1 class="font-serif text-3xl sm:text-5xl font-black text-jr-crimson">Church Ministry</h1>
+<div class="p-4 rounded-xl bg-jr-goldLight border border-amber-200 italic font-serif text-amber-900">
+            "On the first day you shall hold a holy convocation; you shall do no customary work on it." — Leviticus 23:7
+          </div>
+<div class="space-y-4 text-slate-700 leading-relaxed text-sm sm:text-base">
+<p>By God's grace, the Lord has been leading the church sanctuary in Peikulam since <strong>2015</strong>. Many believers and seeking souls from Meerankulam, Sathankulam, and surrounding rural villages come together to worship God and receive His abundant blessings.</p>
+</div>
+
+<div class="bg-jr-bgLight rounded-3xl p-6 sm:p-8 border border-jr-border shadow-sm space-y-5">
+<div class="flex items-center gap-3 pb-3 border-b border-slate-200">
+<div class="w-10 h-10 rounded-xl bg-jr-crimson text-white flex items-center justify-center">
+<i class="fa-solid fa-calendar-days"></i>
+</div>
+<div>
+<h2 class="font-serif font-bold text-lg text-jr-crimson">Weekly Services &amp; Gatherings Schedule</h2>
+<p class="text-xs text-slate-500">Presence of Jesus Sanctuary, Peikulam</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+
+<div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-start gap-3">
+<div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center flex-shrink-0 font-bold">SUN</div>
+<div>
+<strong class="text-slate-900 block font-bold">Sunday Service</strong>
+<span class="text-jr-crimson font-bold">9:30 AM – 12:00 PM</span>
+<p class="text-[11px] text-slate-500 mt-0.5">Holy convocation, praise, message &amp; blessings.</p>
+</div>
+</div>
+
+<div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-start gap-3">
+<div class="w-9 h-9 rounded-lg bg-rose-100 text-rose-800 flex items-center justify-center flex-shrink-0 font-bold">TUE</div>
+<div>
+<strong class="text-slate-900 block font-bold">Healing Service</strong>
+<span class="text-jr-crimson font-bold">Every Tuesday 10:00 AM – 12:00 PM</span>
+<p class="text-[11px] text-slate-500 mt-0.5">Special prayers for bodily healing and deliverance.</p>
+</div>
+</div>
+
+<div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-start gap-3">
+<div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center flex-shrink-0 font-bold">FRI</div>
+<div>
+<strong class="text-slate-900 block font-bold">Fasting Prayer</strong>
+<span class="text-jr-crimson font-bold">Every Friday 10:00 AM – 1:00 PM</span>
+<p class="text-[11px] text-slate-500 mt-0.5">Except during the All Night Prayer week.</p>
+</div>
+</div>
+
+<div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-start gap-3">
+<div class="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-800 flex items-center justify-center flex-shrink-0 font-bold">FRI</div>
+<div>
+<strong class="text-slate-900 block font-bold">All Night Prayer</strong>
+<span class="text-jr-crimson font-bold">3rd Friday of the month, 10:00 PM – 2:00 AM</span>
+<p class="text-[11px] text-slate-500 mt-0.5">Spiritual warfare and national revival prayers.</p>
+</div>
+</div>
+
+<div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-start gap-3 md:col-span-2">
+<div class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center flex-shrink-0 font-bold">SAT</div>
+<div>
+<strong class="text-slate-900 block font-bold">Bible Study</strong>
+<span class="text-jr-crimson font-bold">Every Saturday 5:00 AM – 6:00 AM (Early Morning)</span>
+<p class="text-[11px] text-slate-500 mt-0.5">Deep verse-by-verse scripture study in the presence of the Lord.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</Layout>

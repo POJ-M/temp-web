@@ -1,0 +1,55 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout route="children">
+<section class="py-14 bg-white">
+<div class="max-w-4xl mx-auto px-4 space-y-8">
+
+<div class="relative rounded-3xl overflow-hidden shadow-jr-card h-72 sm:h-96 group select-none">
+<div aria-label="Photo gallery" class="relative w-full h-full" data-carousel="" data-interval="4000" id="carousel-children" role="region">
+<div class="carousel-slide active-slide">
+<img alt="Children Sunday School" class="w-full h-full object-cover" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+<span class="text-xs font-bold text-white bg-blue-700 px-3 py-1 rounded-full uppercase">Sunday School Classes</span>
+</div>
+</div>
+<div class="carousel-slide">
+<img alt="VBS Activity Days" class="w-full h-full object-cover" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+<span class="text-xs font-bold text-white bg-amber-600 px-3 py-1 rounded-full uppercase">Vacation Bible School Smiles</span>
+</div>
+</div>
+</div>
+
+<button aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition" data-carousel-prev="carousel-children" type="button">
+<i class="fa-solid fa-chevron-left text-xs"></i>
+</button>
+<button aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition" data-carousel-next="carousel-children" type="button">
+<i class="fa-solid fa-chevron-right text-xs"></i>
+</button>
+</div>
+<h1 class="font-serif text-3xl sm:text-5xl font-black text-jr-crimson">Children's Ministry</h1>
+<div class="p-4 rounded-xl bg-blue-50 border border-blue-200 italic font-serif text-blue-900">
+            "Let the little children come to Me, and do not forbid them; for of such is the kingdom of heaven." — Matthew 19:14
+          </div>
+<div class="space-y-4 text-slate-700 leading-relaxed text-sm sm:text-base">
+<p>By God's abundant grace, the Lord continues to bless the children's ministry. Every Sunday, Sunday School classes for children are conducted from <strong>12:00 PM to 1:00 PM</strong>. Through these classes, many children learn scriptures, action songs, and godly character.</p>
+<p>Furthermore, every year during the school holidays, the <strong>Vacation Bible School (VBS)</strong> is conducted. Many children from surrounding villages participate in this VBS, accept Christ as their savior, and receive His blessings.</p>
+</div>
+
+<div class="bg-gradient-to-r from-amber-500 to-rose-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="space-y-2 text-center md:text-left">
+<span class="text-[10px] font-bold uppercase tracking-wider bg-black/25 px-3 py-1 rounded-full">ANNUAL HOLIDAY FESTIVAL</span>
+<h2 class="font-serif text-2xl font-black">Vacation Bible School (VBS)</h2>
+<p class="text-xs sm:text-sm text-white/90 max-w-xl">
+                Explore VBS themes, songs, registrations, and photo gallery on our dedicated VBS portal.
+              </p>
+</div>
+<a class="px-6 py-3.5 rounded-2xl bg-white text-rose-700 hover:bg-amber-100 font-bold text-xs shadow-lg transition flex items-center gap-2 flex-shrink-0" href="https://vbs.presenceofjesus.org" rel="noopener noreferrer" target="_blank">
+<i class="fa-solid fa-arrow-up-right-from-square"></i>
+<span>vbs.presenceofjesus.org</span>
+</a>
+</div>
+</div>
+</section>
+</Layout>
