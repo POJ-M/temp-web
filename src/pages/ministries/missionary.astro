@@ -1,0 +1,41 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout route="missionary">
+<section class="py-14 bg-white">
+<div class="max-w-4xl mx-auto px-4 space-y-8">
+
+<div class="relative rounded-3xl overflow-hidden shadow-jr-card h-72 sm:h-96 group select-none">
+<div aria-label="Photo gallery" class="relative w-full h-full" data-carousel="" data-interval="4000" id="carousel-missionary" role="region">
+<div class="carousel-slide active-slide">
+<img alt="Mission Frontier" class="w-full h-full object-cover" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+<span class="text-xs font-bold text-white bg-emerald-800 px-3 py-1 rounded-full uppercase">North India Tribal Fields</span>
+</div>
+</div>
+<div class="carousel-slide">
+<img alt="Tribal Preaching" class="w-full h-full object-cover" decoding="async" loading="lazy" src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&amp;fit=crop&amp;w=1200&amp;q=80"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-6">
+<span class="text-xs font-bold text-white bg-emerald-800 px-3 py-1 rounded-full uppercase">Preaching to the Unreached</span>
+</div>
+</div>
+</div>
+
+<button aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition" data-carousel-prev="carousel-missionary" type="button">
+<i class="fa-solid fa-chevron-left text-xs"></i>
+</button>
+<button aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center transition" data-carousel-next="carousel-missionary" type="button">
+<i class="fa-solid fa-chevron-right text-xs"></i>
+</button>
+</div>
+<h1 class="font-serif text-3xl sm:text-5xl font-black text-jr-crimson">Missionary Ministry</h1>
+<div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 italic font-serif text-emerald-900">
+            "Go into all the world and preach the gospel to all creation." — Mark 16:15
+          </div>
+<div class="space-y-4 text-slate-700 leading-relaxed text-sm sm:text-base">
+<p>According to the commandment given by God, the gospel is proclaimed to all creation through the Presence of Jesus ministry.</p>
+<p>The gospel of the Lord is proclaimed in the northern states of India among tribal communities and people who have never once heard the name of Christ in their lives.</p>
+</div>
+</div>
+</section>
+</Layout>
