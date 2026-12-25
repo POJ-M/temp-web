@@ -1,5 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+import { playlist, recentUploads } from '../data/youtube.mjs';
+const uploads = await recentUploads();
+const playlistUrl = 'https://www.youtube.com/playlist?list=' + playlist;
 ---
 <Layout route="home">
 <section class="relative bg-slate-900 text-white overflow-hidden select-none min-h-[460px] sm:min-h-[540px] md:min-h-[600px] flex items-center"><h1 class="sr-only">Presence of Jesus Ministry (இயேசுவின் பிரசன்னம் ஊழியங்கள்) – Peikulam, Thoothukudi</h1>
@@ -75,7 +79,7 @@ import Layout from '../layouts/Layout.astro';
                 "I will make you see My glory." Broadcasted every Sunday evening at 6:00 PM on YouTube and Christian TV.
               </p>
 </div>
-<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-md transition self-start md:self-auto" href="https://www.youtube.com/@presenceofjesus" rel="noopener noreferrer" target="_blank">
+<a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs shadow-md transition self-start md:self-auto" href={site.social.youtube} rel="noopener noreferrer" target="_blank">
 <i class="fa-brands fa-youtube text-sm"></i>
 <span>Subscribe on YouTube</span>
 </a>
@@ -83,29 +87,52 @@ import Layout from '../layouts/Layout.astro';
 
 <div class="bg-slate-900 rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
 <div class="relative w-full" style="padding-top: 56.25%;">
-<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" class="absolute inset-0 w-full h-full" id="mainVideoPlayer" loading="lazy" src="https://www.youtube-nocookie.com/embed/videoseries?list=UUwyS65D3OE5JgkhzRTj7Lhg&amp;rel=0" title="Latest uploads from Presence of Jesus Ministry"></iframe>
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" class="absolute inset-0 w-full h-full" id="mainVideoPlayer" loading="lazy" src={'https://www.youtube-nocookie.com/embed/videoseries?list=' + playlist + '&rel=0'} title="Latest uploads from Presence of Jesus Ministry"></iframe>
 </div>
-<div class="p-6 bg-slate-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="p-6 bg-slate-950 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
 <div>
-<span class="text-amber-400 text-xs font-bold uppercase tracking-wider">Latest Uploads from Our YouTube Channel</span>
-<h3 class="font-serif text-lg sm:text-xl font-bold mt-0.5" id="currentVideoTitle">
-                  Watch the latest worship services and messages from Presence of Jesus Ministry
-                </h3>
-<p class="text-xs text-slate-400 mt-1">Live from Peikulam Sanctuary • Presence Of Jesus Ministry</p>
+<h3 class="font-serif text-lg sm:text-xl font-bold" id="currentVideoTitle" aria-live="polite">Latest uploads from Presence of Jesus Ministry</h3>
+<a id="youtubeLink" href={playlistUrl} target="_blank" rel="noopener noreferrer" class="text-sm text-amber-300 underline">Watch on YouTube</a>
 </div>
-<div class="flex items-center gap-3 flex-shrink-0">
-<button class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition flex items-center gap-1.5" data-copy="@url" data-copy-msg="Service link copied!" type="button">
+<div class="flex flex-wrap items-center gap-3 shrink-0">
+<button hidden id="latestUploads" class="text-sm font-bold text-amber-300 underline" type="button">Back to latest uploads</button>
+<button class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition flex items-center gap-1.5" id="shareVideo" data-copy={playlistUrl} data-copy-msg="YouTube link copied!" type="button">
 <i class="fa-solid fa-share-nodes"></i> Share
                 </button>
 </div>
 </div>
 </div>
 
+<section aria-label="Recent videos" class="space-y-4">
+  <div class="flex items-center justify-between gap-4">
+    <h3 class="font-serif font-bold text-lg text-slate-900">Recent uploads</h3>
+    <a href={site.social.youtube + '/videos'} class="text-sm font-bold text-jr-crimson underline">All videos on YouTube</a>
+  </div>
+  {uploads.length > 0 && (
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {uploads.map(({ id, title, date }) => (
+        <a href={'https://www.youtube.com/watch?v=' + id} target="_blank" rel="noopener noreferrer"
+           data-video-embed={'https://www.youtube-nocookie.com/embed/' + id} data-video-title={title}
+           class="group rounded-2xl border border-jr-border overflow-hidden hover:shadow-lg">
+          <img class="aspect-video w-full object-cover" width="480" height="270" loading="lazy"
+               src={'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'} alt="" />
+          <div class="p-4">
+            <time class="text-xs text-slate-600" datetime={new Date(date).toISOString()}>
+              {new Date(date).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium' })}
+            </time>
+            <h4 class="text-sm font-bold line-clamp-2 group-hover:text-jr-crimson">{title}</h4>
+          </div>
+        </a>
+      ))}
+    </div>
+  )}
+</section>
+
 <div class="space-y-4">
 <div class="flex items-center justify-between">
 <h3 class="font-serif font-bold text-lg text-slate-900 flex items-center gap-2">
 <i class="fa-solid fa-clock-rotate-left text-amber-600"></i>
-<span>Previous Sermons &amp; Live Services</span>
+<span>Featured sermons and services</span>
 </h3>
 <span class="text-xs text-slate-500">Click any sermon below to play in the main player</span>
 </div>
@@ -113,7 +140,7 @@ import Layout from '../layouts/Layout.astro';
 
 <a class="cursor-pointer group bg-jr-bgLight rounded-2xl overflow-hidden border border-jr-border hover:shadow-lg transition" data-video-embed="https://www.youtube-nocookie.com/embed/_n5u4gMsnao" data-video-title="எல்லைக்குள் வாழ்வோம் | Sunday Service | Pr. T. Inbakumar | Peikulam" href="https://www.youtube.com/watch?v=_n5u4gMsnao" rel="noopener noreferrer" target="_blank">
 <div class="h-36 w-full overflow-hidden relative">
-<img alt="Sunday Service Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="https://img.youtube.com/vi/_n5u4gMsnao/hqdefault.jpg"/>
+<img loading="lazy" alt="Sunday Service Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="https://i.ytimg.com/vi/_n5u4gMsnao/hqdefault.jpg"/>
 <div class="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/20 transition">
 <div class="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition">
 <i class="fa-solid fa-play text-xs ml-0.5"></i>
@@ -132,7 +159,7 @@ import Layout from '../layouts/Layout.astro';
 
 <a class="cursor-pointer group bg-jr-bgLight rounded-2xl overflow-hidden border border-jr-border hover:shadow-lg transition" data-video-embed="https://www.youtube-nocookie.com/embed/SXDUoYO8wPY" data-video-title="துதி ஆராதனை | Praise &amp; Worship | Presence Of Jesus Ministries" href="https://www.youtube.com/watch?v=SXDUoYO8wPY" rel="noopener noreferrer" target="_blank">
 <div class="h-36 w-full overflow-hidden relative">
-<img alt="Worship Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="https://img.youtube.com/vi/SXDUoYO8wPY/hqdefault.jpg"/>
+<img alt="Worship Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="https://i.ytimg.com/vi/SXDUoYO8wPY/hqdefault.jpg"/>
 <div class="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/20 transition">
 <div class="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition">
 <i class="fa-solid fa-play text-xs ml-0.5"></i>
@@ -151,7 +178,7 @@ import Layout from '../layouts/Layout.astro';
 
 <a class="cursor-pointer group bg-jr-bgLight rounded-2xl overflow-hidden border border-jr-border hover:shadow-lg transition" data-video-embed="https://www.youtube-nocookie.com/embed/0cGNoTVjno0" data-video-title="கேள்வியும் - பதிலும் | Question &amp; Answer | Pr. T. Inbakumar" href="https://www.youtube.com/watch?v=0cGNoTVjno0" rel="noopener noreferrer" target="_blank">
 <div class="h-36 w-full overflow-hidden relative">
-<img alt="Q&amp;A Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="https://img.youtube.com/vi/0cGNoTVjno0/hqdefault.jpg"/>
+<img alt="Q&amp;A Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="https://i.ytimg.com/vi/0cGNoTVjno0/hqdefault.jpg"/>
 <div class="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/20 transition">
 <div class="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition">
 <i class="fa-solid fa-play text-xs ml-0.5"></i>
@@ -170,7 +197,7 @@ import Layout from '../layouts/Layout.astro';
 
 <a class="cursor-pointer group bg-jr-bgLight rounded-2xl overflow-hidden border border-jr-border hover:shadow-lg transition" data-video-embed="https://www.youtube-nocookie.com/embed/tAORPSE1-5A" data-video-title="ஒட்டிக்கொள்ளாதே | Don't Cling | Sunday Message | Peikulam Church" href="https://www.youtube.com/watch?v=tAORPSE1-5A" rel="noopener noreferrer" target="_blank">
 <div class="h-36 w-full overflow-hidden relative">
-<img alt="Sunday Message Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="https://img.youtube.com/vi/tAORPSE1-5A/hqdefault.jpg"/>
+<img alt="Sunday Message Thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" src="https://i.ytimg.com/vi/tAORPSE1-5A/hqdefault.jpg"/>
 <div class="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/20 transition">
 <div class="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition">
 <i class="fa-solid fa-play text-xs ml-0.5"></i>
@@ -264,7 +291,7 @@ import Layout from '../layouts/Layout.astro';
 <a class="px-6 py-3.5 rounded-xl bg-jr-crimson hover:bg-jr-crimsonHover text-white font-bold text-xs text-center shadow transition flex items-center justify-center gap-2" href="/prayer-request/">
 <i class="fa-solid fa-file-pen"></i> Submit Prayer Need
               </a>
-<a class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs text-center shadow transition flex items-center justify-center gap-2" href="https://wa.me/919486373603" rel="noopener noreferrer" target="_blank">
+<a class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs text-center shadow transition flex items-center justify-center gap-2" href={`https://wa.me/${site.whatsapp}`} rel="noopener noreferrer" target="_blank">
 <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Hotline
               </a>
 </div>

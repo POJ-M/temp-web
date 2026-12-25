@@ -28,12 +28,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offs
 .dropdown-hover.open .dropdown-menu { display: block; }
 
 /* Carousels */
+[data-carousel] { touch-action: pan-y pinch-zoom; background: #0f172a; }
 .carousel-slide {
   opacity: 0;
   transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
   position: absolute; inset: 0; pointer-events: none;
 }
-.carousel-slide.active-slide { opacity: 1; position: relative; pointer-events: auto; }
+.carousel-slide.active-slide { opacity: 1; pointer-events: auto; }
 
 .pastor-spotlight-bg {
   background: radial-gradient(circle at 70% 50%, rgba(217, 119, 6, 0.15) 0%, rgba(136, 14, 27, 0.08) 45%, #FFFFFF 80%);
