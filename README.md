@@ -55,3 +55,19 @@ In the repository settings, set **Pages > Build and deployment > Source** to **G
 - Show the registered trust/society name and registration details on `/give/` (or say clearly where gifts go).
 - Replace the WhatsApp-only prayer form with a real form backend and add a short privacy/consent note.
 - Verify the site in Google Search Console and keep name/address/phone identical on the Google Business Profile.
+
+## Video updates and slideshow checks
+
+The default player uses the channel's YouTube uploads playlist. Selecting a video changes
+the player, title, direct link and Share target. Back to latest uploads restores the playlist.
+The four recent cards come from the channel Atom feed at build time (no API key).
+The Pages workflow also runs every six hours. Feed failures leave the playlist, channel link
+and hand-picked sermons available. Run a manual build to refresh sooner.
+
+Run `npm ci`, `npm test`, `npm run build` and `npm run preview`. Check the following on desktop and mobile:
+
+- Home and all ten ministry galleries show full-height images. Verify wraparound, arrows,
+  touch swipe, pause/play and reduced motion. Home also has slide selectors.
+- Select a recent video and a featured sermon. Verify the title, playback, YouTube link,
+  copied link and return to the uploads playlist.
+- Test the prayer form with dummy details. Delivery requires pressing Send in WhatsApp.

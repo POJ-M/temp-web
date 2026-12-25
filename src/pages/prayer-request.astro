@@ -1,4 +1,5 @@
 ---
+import { site } from '../data/site';
 import Layout from '../layouts/Layout.astro';
 ---
 <Layout route="prayer-request">
@@ -22,7 +23,7 @@ import Layout from '../layouts/Layout.astro';
 </div>
 </div>
 <div class="bg-jr-bgLight rounded-3xl p-6 sm:p-10 border border-jr-border shadow-jr-card">
-<form class="space-y-4" id="prayerForm">
+<form method="post" data-whatsapp={site.whatsapp} class="space-y-4" id="prayerForm">
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 <div>
 <label class="block text-xs font-bold text-slate-700 uppercase mb-1" for="prayer-name">Your Full Name *</label>
@@ -54,6 +55,7 @@ import Layout from '../layouts/Layout.astro';
 <label class="block text-xs font-bold text-slate-700 uppercase mb-1" for="prayer-message">Prayer Need in Detail *</label>
 <textarea class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-jr-crimson" id="prayer-message" name="message" placeholder="Describe your prayer need clearly..." required="" rows="4"></textarea>
 </div>
+<p class="text-sm text-slate-600">Your details and prayer request will open in WhatsApp. Only include information you want to share with the ministry. Press Send there to deliver it.</p>
 <div class="pt-2 flex flex-col sm:flex-row gap-3">
 <button class="flex-1 py-3.5 px-6 rounded-xl font-bold bg-jr-crimson hover:bg-jr-crimsonHover text-white shadow text-sm" type="submit">
 <i class="fa-solid fa-paper-plane mr-1.5"></i> Submit Prayer Request
@@ -63,7 +65,7 @@ import Layout from '../layouts/Layout.astro';
                 </button>
 </div>
 </form>
-<div class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm" id="prayerSuccessBox">
+<div class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm" id="prayerSuccessBox" role="status">
 <strong>WhatsApp handoff.</strong> Your request is prepared in WhatsApp. Please press Send there to deliver it to the ministry. It is not submitted until you send it.
             </div>
 </div>
